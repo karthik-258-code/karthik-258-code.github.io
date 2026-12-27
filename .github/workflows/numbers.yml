@@ -12,14 +12,19 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v5
-      - run: node tools/collect.mjs
+      # the numbers live on their own branch, so saving them does not rebuild the site
+      - uses: actions/checkout@v5
+        with:
+          ref: data
+          path: data
+      - run: node tools/collect.mjs data/stats.json
         env:
           GITHUB_TOKEN: ${{ github.token }}
       - name: Save what changed
+        working-directory: data
         run: |
-          git diff --quiet stats.json && exit 0
+          git diff --quiet && exit 0
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git commit -m 'Update profile numbers' stats.json
-          git pull --rebase
+          git commit -am 'Update profile numbers'
           git push

@@ -5,7 +5,7 @@
 import fs from 'node:fs';
 import profiles from './profiles.mjs';
 
-const FILE = new URL('../stats.json', import.meta.url);
+const FILE = process.argv[2] || 'stats.json';
 const old = fs.existsSync(FILE) ? JSON.parse(fs.readFileSync(FILE, 'utf8')) : {};
 const res = await profiles.fetch(new Request('http://local/stats'), {}, { waitUntil() {} });
 const got = await res.json();
