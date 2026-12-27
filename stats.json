@@ -24,5 +24,279 @@
  "gh": {
   "days": 51,
   "recent": 455
+ },
+ "hub": {
+  "repos": [
+   {
+    "name": "setu",
+    "fork": false,
+    "description": null,
+    "language": "TypeScript",
+    "pushed_at": "2026-12-27T06:15:27Z",
+    "homepage": null,
+    "topics": []
+   },
+   {
+    "name": "smart-board",
+    "fork": false,
+    "description": null,
+    "language": "TypeScript",
+    "pushed_at": "2026-12-27T00:04:48Z",
+    "homepage": null,
+    "topics": []
+   },
+   {
+    "name": "Product-Recommendation-System",
+    "fork": false,
+    "description": null,
+    "language": "Python",
+    "pushed_at": "2026-12-26T22:12:21Z",
+    "homepage": null,
+    "topics": []
+   },
+   {
+    "name": "Group-Live-Tracker",
+    "fork": false,
+    "description": "Share live locations with the members of private groups",
+    "language": "JavaScript",
+    "pushed_at": "2026-12-26T20:52:19Z",
+    "homepage": null,
+    "topics": []
+   },
+   {
+    "name": "Tetris",
+    "fork": false,
+    "description": null,
+    "language": "C",
+    "pushed_at": "2026-12-26T20:04:44Z",
+    "homepage": null,
+    "topics": []
+   },
+   {
+    "name": "Log-Monitoring-And-Alert-System",
+    "fork": false,
+    "description": null,
+    "language": "Python",
+    "pushed_at": "2026-12-26T19:44:25Z",
+    "homepage": null,
+    "topics": []
+   },
+   {
+    "name": "Financial-Transaction-Fraud-Detection-System",
+    "fork": false,
+    "description": null,
+    "language": "Python",
+    "pushed_at": "2026-12-26T19:16:02Z",
+    "homepage": null,
+    "topics": []
+   },
+   {
+    "name": "Online-Exam-Portal",
+    "fork": false,
+    "description": "Online Exam Portal with timer and auto submit",
+    "language": "Java",
+    "pushed_at": "2026-12-26T19:01:30Z",
+    "homepage": null,
+    "topics": []
+   },
+   {
+    "name": "agent-attack-defense",
+    "fork": false,
+    "description": "A local helpdesk AI agent, attacked and defended, with measured results before and after",
+    "language": "Python",
+    "pushed_at": "2026-12-26T17:08:29Z",
+    "homepage": "",
+    "topics": [
+     "ai-agents",
+     "ai-security",
+     "cybersecurity",
+     "llm-security",
+     "ollama",
+     "owasp",
+     "prompt-injection",
+     "python",
+     "rag",
+     "streamlit"
+    ]
+   },
+   {
+    "name": "campus-rag-guard",
+    "fork": false,
+    "description": "RAG chatbot for the VNR VJIET R22 academic regulations: cited answers from the official PDF, local embeddings, and Nebius → Gemini → Groq fallback. Being built into an LLM security lab: prompt injection, data leaks and access-control attacks, measured before and after defences.",
+    "language": "Python",
+    "pushed_at": "2026-12-25T16:54:29Z",
+    "homepage": "",
+    "topics": [
+     "ai-security",
+     "appsec",
+     "chatbot",
+     "cybersecurity",
+     "embeddings",
+     "fastapi",
+     "llm",
+     "llm-security",
+     "owasp-llm-top-10",
+     "prompt-injection",
+     "python",
+     "rag",
+     "retrieval-augmented-generation",
+     "semantic-search"
+    ]
+   },
+   {
+    "name": "RelayOps",
+    "fork": false,
+    "description": null,
+    "language": "TypeScript",
+    "pushed_at": "2026-12-24T19:31:15Z",
+    "homepage": null,
+    "topics": []
+   },
+   {
+    "name": "upshift",
+    "fork": false,
+    "description": "Autonomous dependency-upgrade agent powered by NVIDIA Nemotron on Nebius Token Factory",
+    "language": "Python",
+    "pushed_at": "2026-12-24T19:25:41Z",
+    "homepage": null,
+    "topics": []
+   },
+   {
+    "name": "Chunk-Vault",
+    "fork": false,
+    "description": "Content-addressable, deduplicating file storage engine in Go. ",
+    "language": "Go",
+    "pushed_at": "2026-11-15T01:13:41Z",
+    "homepage": "",
+    "topics": []
+   },
+   {
+    "name": "pantry-pal-mcp",
+    "fork": false,
+    "description": "Alexa+ MCP server (spec 2025-11-25, Streamable HTTP): a zero-waste kitchen agent that scans your fridge, plans meals and orders groceries, powered by Amazon Bedrock Nova.",
+    "language": "TypeScript",
+    "pushed_at": "2026-10-18T14:39:08Z",
+    "homepage": "",
+    "topics": [
+     "amazon-bedrock",
+     "mcp",
+     "typescript"
+    ]
+   },
+   {
+    "name": "mcp-bedrock-bridge",
+    "fork": false,
+    "description": "Use any MCP server's tools with Amazon Bedrock Converse.",
+    "language": "TypeScript",
+    "pushed_at": "2026-10-17T18:17:21Z",
+    "homepage": "",
+    "topics": [
+     "amazon-bedrock",
+     "mcp",
+     "typescript"
+    ]
+   },
+   {
+    "name": "Bit-n-Build-Broken-Vault",
+    "fork": false,
+    "description": null,
+    "language": "Python",
+    "pushed_at": "2026-09-30T17:36:13Z",
+    "homepage": null,
+    "topics": []
+   },
+   {
+    "name": "ElevatorBox-Challenge",
+    "fork": false,
+    "description": null,
+    "language": "TypeScript",
+    "pushed_at": "2026-07-19T11:53:25Z",
+    "homepage": null,
+    "topics": []
+   }
+  ],
+  "prs": [
+   {
+    "html_url": "https://github.com/envoyproxy/go-control-plane/pull/1638",
+    "number": 1638,
+    "repository_url": "https://api.github.com/repos/envoyproxy/go-control-plane",
+    "state": "open",
+    "pull_request": {
+     "merged_at": null
+    }
+   },
+   {
+    "html_url": "https://github.com/DelSkayn/rquickjs/pull/850",
+    "number": 850,
+    "repository_url": "https://api.github.com/repos/DelSkayn/rquickjs",
+    "state": "open",
+    "pull_request": {
+     "merged_at": null
+    }
+   },
+   {
+    "html_url": "https://github.com/OpenCTI-Platform/connectors/pull/9247",
+    "number": 9247,
+    "repository_url": "https://api.github.com/repos/OpenCTI-Platform/connectors",
+    "state": "open",
+    "pull_request": {
+     "merged_at": null
+    }
+   },
+   {
+    "html_url": "https://github.com/bevyengine/bevy/pull/26640",
+    "number": 26640,
+    "repository_url": "https://api.github.com/repos/bevyengine/bevy",
+    "state": "closed",
+    "pull_request": {
+     "merged_at": "2026-11-24T02:36:56Z"
+    }
+   },
+   {
+    "html_url": "https://github.com/zed-industries/zed/pull/67078",
+    "number": 67078,
+    "repository_url": "https://api.github.com/repos/zed-industries/zed",
+    "state": "closed",
+    "pull_request": {
+     "merged_at": "2026-11-25T20:14:11Z"
+    }
+   },
+   {
+    "html_url": "https://github.com/nushell/nushell/pull/19548",
+    "number": 19548,
+    "repository_url": "https://api.github.com/repos/nushell/nushell",
+    "state": "closed",
+    "pull_request": {
+     "merged_at": null
+    }
+   },
+   {
+    "html_url": "https://github.com/gitkraken/vscode-gitlens/pull/6211",
+    "number": 6211,
+    "repository_url": "https://api.github.com/repos/gitkraken/vscode-gitlens",
+    "state": "open",
+    "pull_request": {
+     "merged_at": null
+    }
+   },
+   {
+    "html_url": "https://github.com/coder/coder/pull/32201",
+    "number": 32201,
+    "repository_url": "https://api.github.com/repos/coder/coder",
+    "state": "open",
+    "pull_request": {
+     "merged_at": null
+    }
+   },
+   {
+    "html_url": "https://github.com/scrapy/scrapy/pull/8499",
+    "number": 8499,
+    "repository_url": "https://api.github.com/repos/scrapy/scrapy",
+    "state": "closed",
+    "pull_request": {
+     "merged_at": null
+    }
+   }
+  ]
  }
 }

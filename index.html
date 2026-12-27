@@ -944,15 +944,16 @@ const ask=async(u,again=1)=>{try{const r=await fetch(u,{signal:AbortSignal.timeo
 async function codeforces(){const u='https://codeforces.com/api/user.',[a,b,c]=(await Promise.all([ask(u+'info?handles='+CF),ask(u+'rating?handle='+CF),ask(u+'status?handle='+CF)])).map(r=>{if(r.status!=='OK')throw Error('Codeforces');return r.result}),i=a[0],S=new Map(),J=['OK','WRONG_ANSWER','TIME_LIMIT_EXCEEDED','RUNTIME_ERROR','MEMORY_LIMIT_EXCEEDED'],now=Math.floor(Date.now()/DAY),D=new Set();let ok=0,judged=0;
  for(const s of c){if(s.verdict==='OK'){ok++;S.set(s.problem.contestId+s.problem.index,s.problem.rating||0)}if(J.includes(s.verdict))judged++;const d=Math.floor(s.creationTimeSeconds/86400);if(now-d>=0&&now-d<365)D.add(d)}
  N.cf={rating:i.rating,peak:i.maxRating,rank:i.rank,best:i.maxRank,solved:S.size,ok,judged,days:D.size,hard:[...S.values()].filter(r=>r>=1400).length,contests:b.length,low:Math.min(...b.map(x=>x.newRating))}}
-async function github(){const[repos,prs]=await Promise.all([ask(`https://api.github.com/users/${GH}/repos?per_page=100&sort=pushed`,0),ask(`https://api.github.com/search/issues?q=type:pr+author:${GH}&per_page=100`,0)]),own=repos.filter(r=>!r.fork),P=prs.items.filter(p=>!p.repository_url.includes(`/${GH}/`)),M=P.filter(p=>p.pull_request.merged_at);
+/* GitHub answers a browser only 60 times an hour; past that the projects come from the scheduled job */
+let job;async function github(){const[repos,prs]=await Promise.all([ask(`https://api.github.com/users/${GH}/repos?per_page=100&sort=pushed`,0),ask(`https://api.github.com/search/issues?q=type:pr+author:${GH}&per_page=100`,0)]).catch(async e=>{const h=(await job?.catch(()=>0))?.hub;if(!h)throw e;return[h.repos,{items:h.prs}]}),own=repos.filter(r=>!r.fork&&!/\.github\.io$/i.test(r.name))/* this site itself is not one of the projects */,P=prs.items.filter(p=>!p.repository_url.includes(`/${GH}/`)),M=P.filter(p=>p.pull_request.merged_at);
  Object.assign(N.gh,{own:own.length,langs:new Set(own.map(r=>r.language).filter(l=>l&&l!=='HTML')).size,merged:M.length,open:P.filter(p=>p.state==='open').length,names:[...new Set(M.map(p=>cap(p.repository_url.split('/').pop())))]});
  document.querySelector('#dex').fresh?.(own.filter(r=>r.language),M)}
 /* LeetCode, CodeChef and the GitHub calendar do not, so a scheduled job (server/collect.mjs) reads them into stats.json */
-async function rest(){if(!API)throw Error('no server yet');const r=await ask(API+'?t='+Math.floor(Date.now()/3e5),0);for(const k of['lc','cc','gh'])if(r[k])Object.assign(N[k],r[k])}
+async function rest(){if(!API)throw Error('no server yet');const r=await(job=ask(API+'?t='+Math.floor(Date.now()/3e5),0));for(const k of['lc','cc','gh'])if(r[k])Object.assign(N[k],r[k])}
 function put(){const r=work(N);r.profiles.forEach((p,i)=>Object.assign(window.stats.data[i],p));window.stats.fresh();window.wall.fresh(r.posters)}
 window.fresh={N,work,done:(async()=>{const got=[];await new Promise(d=>document.readyState==='loading'?addEventListener('DOMContentLoaded',d):d());
  document.querySelector('#dex').fresh?.(...SAVED);
- await Promise.all([['codeforces',codeforces],['github',github],['server',rest]].map(async([n,f])=>{try{await f();got.push(n);put()}catch(e){if(e.message!=='no server yet')console.info('Kept the saved numbers for '+n)}}));document.documentElement.dataset.fresh=got.join(' ');return got})()}})();
+ await Promise.all([['server',rest],['codeforces',codeforces],['github',github]].map(async([n,f])=>{try{await f();got.push(n);put()}catch(e){if(e.message!=='no server yet')console.info('Kept the saved numbers for '+n)}}));document.documentElement.dataset.fresh=got.join(' ');return got})()}})();
 
 /* ==== Opening ==== */
 (()=>{const $=s=>document.querySelector(s),still=matchMedia('(prefers-reduced-motion:reduce)').matches,cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),ss=(a,b,v)=>{v=cl((v-a)/(b-a));return v*v*(3-2*v)};

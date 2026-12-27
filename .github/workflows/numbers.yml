@@ -13,6 +13,8 @@ jobs:
     steps:
       - uses: actions/checkout@v5
       - run: node tools/collect.mjs
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
       - name: Save what changed
         run: |
           git diff --quiet stats.json && exit 0
