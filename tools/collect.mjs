@@ -29,6 +29,14 @@ try {
     prs: prs.items.filter(p => !p.repository_url.includes('/karthik-258-code/')).map(p => ({ ...pick(p, 'html_url', 'number', 'repository_url', 'state'), pull_request: pick(p.pull_request, 'merged_at') })),
   };
 } catch (e) { console.log(`::warning::${e.message}, kept the old projects`); }
+// a free database falls asleep after a week without visitors: one small read keeps the visitor book awake
+if (process.env.BOOK_URL) {
+  try {
+    const r = await fetch(`${process.env.BOOK_URL}/rest/v1/cards?select=id&limit=1`, { headers: { apikey: process.env.BOOK_KEY }, signal: AbortSignal.timeout(15000) });
+    if (!r.ok) throw new Error(`answered ${r.status}`);
+    console.log('visitor book: awake');
+  } catch (e) { console.log(`::warning::visitor book ${e.message}`); }
+}
 fs.writeFileSync(FILE, JSON.stringify(next, null, 1) + '\n');
 console.log('read:', Object.keys(got).join(' ') || 'nothing');
 if (!Object.keys(got).length) process.exit(1);

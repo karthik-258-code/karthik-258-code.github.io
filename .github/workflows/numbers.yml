@@ -20,6 +20,8 @@ jobs:
       - run: node tools/collect.mjs data/stats.json
         env:
           GITHUB_TOKEN: ${{ github.token }}
+          BOOK_URL: https://rcdgxehzkgmsxtblvdvt.supabase.co
+          BOOK_KEY: sb_publishable__jgNezTVs0oFxXwyjwMsaA_hxve5iSs
       - name: Save what changed
         working-directory: data
         run: |
