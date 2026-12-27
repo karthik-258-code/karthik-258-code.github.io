@@ -12,7 +12,7 @@ const get = async (url, init = {}) => {
 
 async function leetcode() {
   const query = `query($u:String!){matchedUser(username:$u){userCalendar{submissionCalendar} submitStats{acSubmissionNum{difficulty count submissions} totalSubmissionNum{difficulty submissions}}}
-    userContestRanking(username:$u){rating topPercentage attendedContestsCount badge{name}} userContestRankingHistory(username:$u){attended rating}}`;
+    userContestRanking(username:$u){rating topPercentage attendedContestsCount badge{name}} userContestRankingHistory(username:$u){attended rating contest{startTime}}}`;
   const r = await get('https://leetcode.com/graphql', { method: 'POST', headers: { 'content-type': 'application/json', referer: `https://leetcode.com/${LC}` }, body: JSON.stringify({ query, variables: { u: LC } }) });
   const { matchedUser: m, userContestRanking: c, userContestRankingHistory: h } = (await r.json()).data;
   const ac = Object.fromEntries(m.submitStats.acSubmissionNum.map(x => [x.difficulty, x]));
@@ -23,6 +23,8 @@ async function leetcode() {
     days: cal.filter(([t, n]) => n && inYear(Math.floor(t / 86400))).length,
     rating: Math.round(c.rating), top: c.topPercentage, contests: c.attendedContestsCount, badge: c.badge?.name || '',
     peak: Math.round(Math.max(...h.filter(x => x.attended).map(x => x.rating))),
+    // the rating after each contest, with its day
+    line: h.filter(x => x.attended).map(x => [Math.floor(x.contest.startTime / 86400), Math.round(x.rating)]),
   };
 }
 
@@ -36,6 +38,7 @@ async function codechef() {
     solved: num(/Total Problems Solved:\s*(\d+)/), rating: num(/rating-number">\s*(\d+)/), peak: num(/Highest Rating\s*(\d+)/),
     entered: num(/Contests Participated:?\s*(?:<[^>]+>)?\s*(\d+)/), contests: rated.length,
     days: cal.filter(x => { const [y, m, d] = x.date.split('-').map(Number); return x.value && inYear(Date.UTC(y, m - 1, d) / DAY); }).length,
+    line: rated.map(x => [Date.UTC(x.getyear, x.getmonth - 1, x.getday) / DAY, Number(x.rating)]),
     place: Number(best.rank), placeIn: best.name.replace(' (Rated)', ''),
   };
 }
