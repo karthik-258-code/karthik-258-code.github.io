@@ -949,7 +949,7 @@ let job;async function github(){const[repos,prs]=await Promise.all([ask(`https:/
  Object.assign(N.gh,{own:own.length,langs:new Set(own.map(r=>r.language).filter(l=>l&&l!=='HTML')).size,merged:M.length,open:P.filter(p=>p.state==='open').length,names:[...new Set(M.map(p=>cap(p.repository_url.split('/').pop())))]});
  document.querySelector('#dex').fresh?.(own.filter(r=>r.language),M)}
 /* LeetCode, CodeChef and the GitHub calendar do not, so a scheduled job (server/collect.mjs) reads them into stats.json */
-async function rest(){if(!API)throw Error('no server yet');const r=await(job=ask(API+'?t='+Math.floor(Date.now()/3e5),0));for(const k of['lc','cc','gh'])if(r[k])Object.assign(N[k],r[k])}
+async function rest(){if(!API)throw Error('no server yet');const r=await(job=ask(API+'?t='+Math.floor(Date.now()/3e5)));for(const k of['lc','cc','gh'])if(r[k])Object.assign(N[k],r[k])}
 function put(){const r=work(N);r.profiles.forEach((p,i)=>Object.assign(window.stats.data[i],p));window.stats.fresh();window.wall.fresh(r.posters)}
 window.fresh={N,work,done:(async()=>{const got=[];await new Promise(d=>document.readyState==='loading'?addEventListener('DOMContentLoaded',d):d());
  document.querySelector('#dex').fresh?.(...SAVED);
