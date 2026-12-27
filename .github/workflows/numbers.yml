@@ -1,0 +1,23 @@
+name: Fresh numbers
+on:
+  schedule:
+    - cron: '13,43 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: numbers
+jobs:
+  read:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+      - run: node tools/collect.mjs
+      - name: Save what changed
+        run: |
+          git diff --quiet stats.json && exit 0
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Update profile numbers' stats.json
+          git pull --rebase
+          git push
