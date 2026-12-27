@@ -140,7 +140,7 @@ function count(b,to){cancelAnimationFrame(b.raf);const from=+b.textContent,t0=pe
 function phase(s,p){if(s.p===p)return;s.p=p;s.sw.forEach((b,i)=>b.setAttribute('aria-pressed',i===p));if(s.num)count(s.num,+s.num.dataset[p?'b':'a']);if(s.cap)s.cap.textContent=s.cap.dataset[p?'b':'a'];if(s===cur)move()}
 const cv=$('#lights'),g=cv.getContext('2d');let W=0,Hh=0,D=1,cur=X[0],prev=null,t0=-1e9,from=new Float32Array(N*5),at=new Float32Array(N*5),mx=-1e4,my=-1e4,raf=0,seen=performance.now();
 /* soft dots painted once and stamped */const dots=DOT.map(c=>{const d=document.createElement('canvas');d.width=d.height=64;const x=d.getContext('2d'),q=x.createRadialGradient(32,32,0,32,32,32);q.addColorStop(0,'#fff');q.addColorStop(.3,c);q.addColorStop(.42,c+'66');q.addColorStop(1,c+'00');x.fillStyle=q;x.fillRect(0,0,64,64);return d});
-function size(){D=Math.min(devicePixelRatio||1,1.6);W=innerWidth;Hh=innerHeight;HT=$('h1').offsetTop/$('.hero').offsetHeight;cv.width=W*D;cv.height=Hh*D;lay();point();wheel();pick();wake()}
+function size(){D=Math.min(devicePixelRatio||1,1.6);W=innerWidth;Hh=innerHeight;HT=$('h1').offsetTop/$('.hero').offsetHeight;cv.width=W*D;cv.height=Hh*D;lay();rim();point();wheel();pick();wake()}
 /* the lights leave from where they are now */
 function move(){from.set(at);for(let i=0;i<N;i++)from[i*5+1]+=scrollY;t0=performance.now();wake()}
 function pick(){let best=cur,bd=1e9;for(const s of X){const r=s.fig.getBoundingClientRect(),d=Math.abs(r.top+r.height/2-Hh/2)-(s.fig.closest('figure')?0:r.height*.18);if(d<bd){bd=d;best=s}if(s.two&&!s.hand){const a=s.e.getBoundingClientRect(),span=a.height-Hh,k=span>Hh*.4&&innerWidth>900?-a.top/span:(Hh*.5-(r.top+r.height/2))/Hh+.42;phase(s,k>.55?1:0)}}
@@ -162,11 +162,12 @@ let last=0;const bar=$('#bar');addEventListener('scroll',()=>{pick();if(still)wa
 const bg=$('#bg'),HILL=$$('img',bg);let hn=0,held=false;function hills(){bg.classList.toggle('on',cur.name!=='town')}
 /* one clock for the whole page, so scrolling from part to part does not start the wait again */if(!still)setInterval(()=>{if(document.hidden||held)return;HILL[hn].classList.remove('on');hn=(hn+1)%HILL.length;HILL[hn].classList.add('on')},5500);
 /* the wheel: the name of this part stands at the pointer and gives way to the next one near the border, with some weight */
-const dial=$('#dial'),ring=$('.rg',dial),name=$$('a',ring),part=name.map(a=>$(a.getAttribute('href'))),STEP=58,RAD=132;let np=0,nv=0,nr=0,nt=0,tops=[];
-/* each name runs upwards along the rim, its middle at the left when its turn comes */name.forEach((a,i)=>{const q=d=>{const v=(-90-STEP*i+d)*Math.PI/180;return`${(RAD*Math.sin(v)).toFixed(2)} ${(-RAD*Math.cos(v)).toFixed(2)}`};$('path',a).setAttribute('d',`M${q(-55)}A${RAD} ${RAD} 0 0 1 ${q(55)}`)});
+const dial=$('#dial'),ring=$('.rg',dial),name=$$('a',ring),part=name.map(a=>$(a.getAttribute('href'))),RAD=132,GAP=30;let turn=[];let np=0,nv=0,nr=0,nt=0,tops=[];
+/* each name runs upwards along the rim, its middle at the left when its turn comes. A long name gets a longer piece of the rim, so the space between two names is always the same */
+function rim(){const L=name.map(a=>$('text',a).getComputedTextLength()),deg=180/Math.PI/RAD;let s=0;turn=L.map((l,i)=>i?s+=((L[i-1]+l)/2+GAP)*deg:0);name.forEach((a,i)=>{const q=d=>{const v=(-90-turn[i]+d)*Math.PI/180;return`${(RAD*Math.sin(v)).toFixed(2)} ${(-RAD*Math.cos(v)).toFixed(2)}`};$('path',a).setAttribute('d',`M${q(-55)}A${RAD} ${RAD} 0 0 1 ${q(55)}`)})}
 const lay=()=>tops=part.map(e=>e.getBoundingClientRect().top+scrollY);
 function stand(){const y=scrollY+Hh/2;let i=tops.findLastIndex(t=>t<=y);if(i<0)return 0;if(i>=tops.length-1)return i;/* the turn lies around the border */const a=tops[i],b=tops[i+1],q=k=>k*k*(3-2*k),z=Hh*.28;let v=i;if(y>b-z)v=i+q((y-b+z)/(2*z));else if(i&&y<a+z)v=i-1+q((y-a+z)/(2*z));return v}
-function point(){ring.style.transform=`rotate(${(STEP*np).toFixed(2)}deg)`;name.forEach((a,i)=>{const d=Math.abs(i-np),o=d>1.9?0:Math.max(.5,1-d*.5);a.style.opacity=o.toFixed(2);a.style.visibility=o?'':'hidden';if(d<.5)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')})}
+function point(){const k=Math.max(0,Math.min(turn.length-2,Math.floor(np)));ring.style.transform=`rotate(${(turn[k]+(turn[k+1]-turn[k])*(np-k)).toFixed(2)}deg)`;name.forEach((a,i)=>{const d=Math.abs(i-np),o=d>1.9?0:Math.max(.5,1-d*.5);a.style.opacity=o.toFixed(2);a.style.visibility=o?'':'hidden';if(d<.5)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')})}
 function wheel(){dial.classList.toggle('on',scrollY+Hh*.5>tops[0]);if(still){np=Math.round(stand());point();return}if(nr||Math.abs(stand()-np)<.0005)return;nt=performance.now();nr=requestAnimationFrame(function f(t){let d=Math.min(.05,Math.max(0,(t-nt)/1000));nt=t;const to=stand();for(;d>0;d-=.008){const q=Math.min(d,.008);nv+=((to-np)*170-nv*19)*q;np+=nv*q}if(Math.abs(to-np)<.0008&&Math.abs(nv)<.004){np=to;nv=0;nr=0;point();return}point();nr=requestAnimationFrame(f)})}
 /* the last words come up from behind the hills */
 const end=$('#contact'),word=$('h2 span',end);function rise(){if(still)return;const r=end.getBoundingClientRect(),k=Math.max(0,Math.min(1,1-r.top/r.height));if(k>0)word.style.setProperty('--up',(1-ease(Math.max(0,(k-.45)/.55)))*85)}
@@ -174,7 +175,7 @@ addEventListener('resize',size);addEventListener('visibilitychange',wake);addEve
 for(const s of X)s.sw.forEach((b,i)=>b.onclick=()=>{s.hand=true;phase(s,i)});
 /* the opening line comes up out of the dark, line by line */
 if(!still&&scrollY<50){$$('h1 i').forEach((e,i)=>e.animate([{transform:'translateY(108%)'},{transform:'none'}],{duration:1100,delay:120+i*110,easing:'cubic-bezier(.16,.85,.24,1)',fill:'backwards'}));$('.intro').animate([{opacity:0},{opacity:1}],{duration:700,delay:750,fill:'backwards'})}
-HILL[0].classList.add('on');bg.classList.add('on');size();rise();document.fonts.ready.then(()=>{lay();wheel()});
+HILL[0].classList.add('on');bg.classList.add('on');size();rise();document.fonts.ready.then(()=>{lay();rim();point();wheel()});
 const copy=$('#copy');copy.onclick=async()=>{try{await navigator.clipboard.writeText('karthikchlv@gmail.com');copy.textContent='Email copied'}catch{copy.textContent='Select the address to copy it';getSelection().selectAllChildren($('.mail'))}setTimeout(()=>copy.textContent='Copy email',2600)};
 /* numbers as they stand today. What does not answer keeps the numbers the page was built with */
 const ask=async u=>{const r=await fetch(u,{signal:AbortSignal.timeout(12000)});if(!r.ok)throw Error(r.status);return r.json()},cap=s=>s.replace(/\b[a-z]/g,c=>c.toUpperCase()),put=(id,v)=>{$('#'+id).textContent=v};
