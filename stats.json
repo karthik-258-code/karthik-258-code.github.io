@@ -155,10 +155,10 @@
  },
  "cc": {
   "solved": 209,
-  "rating": 1654,
+  "rating": 1651,
   "peak": 1668,
-  "entered": 35,
-  "contests": 35,
+  "entered": 34,
+  "contests": 34,
   "days": 20,
   "line": [
    [
@@ -296,10 +296,6 @@
    [
     20670,
     1651
-   ],
-   [
-    20817,
-    1654
    ]
   ],
   "place": 117,
@@ -314,11 +310,21 @@
    {
     "name": "Pramaan",
     "fork": false,
-    "description": null,
+    "description": "Campus helpdesk that shows its proof: cited answers from valid documents, links to the right ones, or a ticket to the right office. Built by Team Stem, VNR VJIET, for the CampusAssist AI case (The Unforeseen, Chubb, Elan & nVision 2027).",
     "language": "Python",
     "pushed_at": "2026-12-31T02:59:24Z",
-    "homepage": null,
-    "topics": []
+    "homepage": "https://pramaan-t710.onrender.com",
+    "topics": [
+     "docker",
+     "fastapi",
+     "hackathon",
+     "helpdesk",
+     "pgvector",
+     "postgresql",
+     "react",
+     "redis",
+     "typescript"
+    ]
    },
    {
     "name": "you-dont-know-ball",
