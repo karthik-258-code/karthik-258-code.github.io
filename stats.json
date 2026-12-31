@@ -433,7 +433,7 @@
     "description": "RAG chatbot for the VNR VJIET R22 academic regulations: cited answers from the official PDF, local embeddings, and Nebius → Gemini → Groq fallback. Being built into an LLM security lab: prompt injection, data leaks and access-control attacks, measured before and after defences.",
     "language": "Python",
     "pushed_at": "2026-12-25T16:54:29Z",
-    "homepage": "",
+    "homepage": "https://campus-rag-guard.onrender.com/",
     "topics": [
      "ai-security",
      "appsec",
