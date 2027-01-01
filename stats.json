@@ -302,11 +302,44 @@
   "placeIn": "Starters 245"
  },
  "gh": {
-  "days": 55,
-  "recent": 504
+  "days": 56,
+  "recent": 506
  },
  "hub": {
   "repos": [
+   {
+    "name": "you-dont-know-ball",
+    "fork": false,
+    "description": "You Don't Know Ball: a one-button physics game where every jump is about the angle. Solo, in rooms, or as a booth game people in line join from their phones.",
+    "language": "TypeScript",
+    "pushed_at": "2027-01-01T09:26:38Z",
+    "homepage": "https://beat-the-arc.onrender.com",
+    "topics": []
+   },
+   {
+    "name": "campus-rag-guard",
+    "fork": false,
+    "description": "RAG chatbot for the VNR VJIET R22 academic regulations: cited answers from the official PDF, local embeddings, and Nebius → Gemini → Groq fallback. Being built into an LLM security lab: prompt injection, data leaks and access-control attacks, measured before and after defences.",
+    "language": "Python",
+    "pushed_at": "2027-01-01T07:50:05Z",
+    "homepage": "https://campus-rag-guard.onrender.com/",
+    "topics": [
+     "ai-security",
+     "appsec",
+     "chatbot",
+     "cybersecurity",
+     "embeddings",
+     "fastapi",
+     "llm",
+     "llm-security",
+     "owasp-llm-top-10",
+     "prompt-injection",
+     "python",
+     "rag",
+     "retrieval-augmented-generation",
+     "semantic-search"
+    ]
+   },
    {
     "name": "Pramaan",
     "fork": false,
@@ -325,15 +358,6 @@
      "redis",
      "typescript"
     ]
-   },
-   {
-    "name": "you-dont-know-ball",
-    "fork": false,
-    "description": "You Don't Know Ball: a one-button physics game where every jump is about the angle. Solo, in rooms, or as a booth game people in line join from their phones.",
-    "language": "TypeScript",
-    "pushed_at": "2026-12-30T19:34:36Z",
-    "homepage": "https://beat-the-arc.onrender.com",
-    "topics": []
    },
    {
     "name": "setu",
@@ -425,30 +449,6 @@
      "python",
      "rag",
      "streamlit"
-    ]
-   },
-   {
-    "name": "campus-rag-guard",
-    "fork": false,
-    "description": "RAG chatbot for the VNR VJIET R22 academic regulations: cited answers from the official PDF, local embeddings, and Nebius → Gemini → Groq fallback. Being built into an LLM security lab: prompt injection, data leaks and access-control attacks, measured before and after defences.",
-    "language": "Python",
-    "pushed_at": "2026-12-25T16:54:29Z",
-    "homepage": "https://campus-rag-guard.onrender.com/",
-    "topics": [
-     "ai-security",
-     "appsec",
-     "chatbot",
-     "cybersecurity",
-     "embeddings",
-     "fastapi",
-     "llm",
-     "llm-security",
-     "owasp-llm-top-10",
-     "prompt-injection",
-     "python",
-     "rag",
-     "retrieval-augmented-generation",
-     "semantic-search"
     ]
    },
    {
