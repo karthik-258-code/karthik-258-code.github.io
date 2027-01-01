@@ -155,10 +155,10 @@
  },
  "cc": {
   "solved": 209,
-  "rating": 1651,
+  "rating": 1654,
   "peak": 1668,
-  "entered": 34,
-  "contests": 34,
+  "entered": 35,
+  "contests": 35,
   "days": 20,
   "line": [
    [
@@ -296,6 +296,10 @@
    [
     20670,
     1651
+   ],
+   [
+    20817,
+    1654
    ]
   ],
   "place": 117,
@@ -308,20 +312,11 @@
  "hub": {
   "repos": [
    {
-    "name": "you-dont-know-ball",
-    "fork": false,
-    "description": "You Don't Know Ball: a one-button physics game where every jump is about the angle. Solo, in rooms, or as a booth game people in line join from their phones.",
-    "language": "TypeScript",
-    "pushed_at": "2027-01-01T09:26:38Z",
-    "homepage": "https://beat-the-arc.onrender.com",
-    "topics": []
-   },
-   {
     "name": "campus-rag-guard",
     "fork": false,
     "description": "RAG chatbot for the VNR VJIET R22 academic regulations: cited answers from the official PDF, local embeddings, and Nebius → Gemini → Groq fallback. Being built into an LLM security lab: prompt injection, data leaks and access-control attacks, measured before and after defences.",
     "language": "Python",
-    "pushed_at": "2027-01-01T07:50:05Z",
+    "pushed_at": "2027-01-01T17:11:07Z",
     "homepage": "https://campus-rag-guard.onrender.com/",
     "topics": [
      "ai-security",
@@ -339,6 +334,15 @@
      "retrieval-augmented-generation",
      "semantic-search"
     ]
+   },
+   {
+    "name": "you-dont-know-ball",
+    "fork": false,
+    "description": "You Don't Know Ball: a one-button physics game where every jump is about the angle. Solo, in rooms, or as a booth game people in line join from their phones.",
+    "language": "TypeScript",
+    "pushed_at": "2027-01-01T09:26:38Z",
+    "homepage": "https://beat-the-arc.onrender.com",
+    "topics": []
    },
    {
     "name": "Pramaan",
